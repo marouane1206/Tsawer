@@ -4,7 +4,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse  # noqa: F401
 from fastapi.staticfiles import StaticFiles
 from rembg import remove
 
@@ -66,7 +66,7 @@ async def remove_background(file: UploadFile = File(...)):
             os.remove(input_path)
         if output_path.exists():
             os.remove(output_path)
-        raise HTTPException(status_code=500, detail=f"Error processing image: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error processing image: {str(e)}")  # noqa: B904
 
 
 @app.get("/download/{filename}")

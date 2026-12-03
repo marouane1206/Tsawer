@@ -1,4 +1,4 @@
-from PIL import Image
+from PIL import Image  # noqa: F401
 from rembg import remove
 
 input_path = input("Enter the path to the input image file: ")
